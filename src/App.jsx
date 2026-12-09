@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { ThemeProvider } from './context/ThemeContext'
+import { useEffect, useState } from 'react'
+import { ThemeProvider, useTheme } from './context/ThemeContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
@@ -8,9 +8,56 @@ import Skills from './components/Skills'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
 import './App.css'
+import Snowfall from 'react-snowfall'
 
 const SCROLL_LOCK_MS = 800
 const EDGE_TOLERANCE = 6
+
+/* Full-page snowfall layer: fixed to the viewport so it keeps falling
+   across every section while scrolling. Decorative only (no pointer events). */
+function SnowfallLayer() {
+  const { theme } = useTheme()
+  const [reduceMotion, setReduceMotion] = useState(false)
+  const [snowflakeCount, setSnowflakeCount] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 70 : 180,
+  )
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setReduceMotion(motionQuery.matches)
+    syncMotion()
+    motionQuery.addEventListener('change', syncMotion)
+
+    const syncCount = () =>
+      setSnowflakeCount(window.innerWidth < 768 ? 70 : 180)
+    window.addEventListener('resize', syncCount)
+
+    return () => {
+      motionQuery.removeEventListener('change', syncMotion)
+      window.removeEventListener('resize', syncCount)
+    }
+  }, [])
+
+  if (reduceMotion) return null
+
+  return (
+    <Snowfall
+      color={theme === 'dark' ? '#ffffff' : '#aebfe0'}
+      snowflakeCount={snowflakeCount}
+      speed={[0.4, 1.6]}
+      wind={[-0.5, 1]}
+      radius={[0.5, 2.4]}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 2,
+        pointerEvents: 'none',
+      }}
+    />
+  )
+}
 
 function useSectionWheelNavigation() {
   useEffect(() => {
@@ -97,6 +144,7 @@ function App() {
     <ThemeProvider>
       <div className="app">
         <CustomCursor />
+        <SnowfallLayer />
         <Navbar />
         <main>
           <Hero />
