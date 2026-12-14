@@ -1,0 +1,720 @@
+/* ============================================================
+   Projects — DESIGN.md: feature-card, mono-eyebrow, heading-lg
+   Uiverse-inspired finish: pointer spotlight cards, animated
+   gradient borders, brand-tinted tags, interactive CTAs.
+   ============================================================ */
+
+.projects {
+  border-top: 1px solid var(--color-hairline);
+  padding: var(--space-section) var(--space-lg);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--color-mute);
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -1.28px;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2xl);
+}
+
+/* --- Grid --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Pagination dots + arrows are mobile-carousel only */
+.project-carousel-controls {
+  display: none;
+}
+
+.project-dots {
+  display: none;
+}
+
+/* --- Card --- */
+.project-card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  border: 1px solid
+    color-mix(in srgb, var(--color-faint) 45%, var(--color-hairline));
+  border-radius: var(--radius-lg);
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-canvas-elevated) 58%, transparent),
+    color-mix(in srgb, var(--color-canvas-elevated) 44%, transparent)
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--shadow-whisper);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Card content sits above the spotlight wash */
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cursor-tracked spotlight, behind the card content */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--color-link) 20%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--color-violet) 16%, transparent),
+      transparent 80%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Animated gradient border ring, revealed on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    120deg,
+    var(--color-link),
+    var(--color-violet) 40%,
+    var(--color-pink) 65%,
+    var(--color-link)
+  );
+  background-size: 240% 240%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-link) 50%, transparent),
+    0 0 20px -2px color-mix(in srgb, var(--color-link) 50%, transparent),
+    0 0 34px -4px color-mix(in srgb, var(--color-violet) 50%, transparent),
+    0 22px 44px -24px color-mix(in srgb, var(--color-violet) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 26%, transparent);
+}
+
+.project-card:hover::after,
+.project-card:focus-within::after,
+.project-card:hover::before,
+.project-card:focus-within::before {
+  opacity: 1;
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before {
+  animation: project-border-shimmer 3.2s linear infinite;
+}
+
+@keyframes project-border-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
+/* --- Card header --- */
+.project-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.project-number {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-link) 22%, var(--color-hairline));
+  border-radius: var(--radius-full);
+  background-color: color-mix(
+    in srgb,
+    var(--color-link) 7%,
+    var(--color-canvas-elevated)
+  );
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--color-mute);
+}
+
+.project-card-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-hairline) 90%, transparent),
+    transparent
+  );
+}
+
+.project-name {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  color: var(--color-ink);
+  margin-bottom: var(--space-sm);
+  transition: color 0.25s ease;
+}
+
+.project-card:hover .project-name {
+  color: color-mix(in srgb, var(--color-link) 75%, var(--color-ink));
+}
+
+.project-description {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--color-body);
+  margin-bottom: var(--space-md);
+  flex: 1;
+}
+
+/* --- Tech tags: brand-tinted pills --- */
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs);
+  margin-bottom: var(--space-lg);
+}
+
+.project-tech-tag {
+  --tech-color: var(--color-link);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--tech-color) 24%, var(--color-hairline));
+  border-radius: var(--radius-full);
+  background-color: color-mix(
+    in srgb,
+    var(--tech-color) 8%,
+    var(--color-canvas-elevated)
+  );
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-mute);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-tech-tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--tech-color);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--tech-color) 60%, transparent);
+}
+
+.project-card:hover .project-tech-tag {
+  border-color: color-mix(in srgb, var(--tech-color) 40%, var(--color-hairline));
+  color: var(--color-body);
+}
+
+/* --- Action buttons --- */
+.project-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.project-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared gradient ring for both buttons */
+.project-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    120deg,
+    var(--color-link),
+    var(--color-violet) 55%,
+    var(--color-pink)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.project-btn-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.project-btn:hover,
+.project-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: transparent;
+  outline: none;
+}
+
+.project-btn:hover::before,
+.project-btn:focus-visible::before {
+  opacity: 1;
+}
+
+/* GitHub — glass outline chip */
+.project-btn-github {
+  background-color: color-mix(
+    in srgb,
+    var(--color-canvas-elevated) 62%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--color-faint) 42%,
+    var(--color-hairline)
+  );
+  color: var(--color-ink);
+}
+
+.project-btn-github:hover,
+.project-btn-github:focus-visible {
+  color: var(--color-ink);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-link) 40%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--color-violet) 55%, transparent);
+}
+
+.project-btn-github:hover .project-btn-icon,
+.project-btn-github:focus-visible .project-btn-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+/* Live Demo — filled primary with sheen + arrow slide */
+.project-btn-live {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.project-btn-live::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  z-index: 0;
+  width: 40%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, #ffffff 38%, transparent),
+    transparent
+  );
+  transform: translateX(-180%) rotate(18deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.project-btn-live:hover,
+.project-btn-live:focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 85%,
+    var(--color-canvas-elevated)
+  );
+  color: var(--color-on-primary);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-link) 45%, transparent),
+    0 10px 24px -12px color-mix(in srgb, var(--color-violet) 60%, transparent);
+}
+
+.project-btn-live:hover::after,
+.project-btn-live:focus-visible::after {
+  transform: translateX(420%) rotate(18deg);
+}
+
+.project-btn-live:hover .project-btn-icon-arrow,
+.project-btn-live:focus-visible .project-btn-icon-arrow {
+  transform: translateX(2px) translateY(-1px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects {
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.96px;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .project-btn {
+    justify-content: center;
+  }
+}
+
+/* --- Mobile: horizontal swipe carousel --- */
+@media (max-width: 768px) {
+  .projects {
+    overflow-x: hidden;
+  }
+
+  .projects-grid {
+    display: flex;
+    gap: var(--space-md);
+    padding-block: var(--space-xs) var(--space-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .projects-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: var(--space-md);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .project-actions {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .project-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .project-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  .project-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid
+      color-mix(in srgb, var(--color-faint) 40%, var(--color-hairline));
+    border-radius: var(--radius-full);
+    background-color: color-mix(
+      in srgb,
+      var(--color-canvas-elevated) 55%,
+      transparent
+    );
+    color: var(--color-mute);
+    cursor: pointer;
+    transition:
+      transform 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .project-arrow:hover,
+  .project-arrow:focus-visible {
+    transform: translateY(-1px);
+    color: var(--color-ink);
+    border-color: color-mix(
+      in srgb,
+      var(--color-link) 45%,
+      var(--color-hairline)
+    );
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-link) 25%, transparent),
+      0 6px 16px -10px color-mix(in srgb, var(--color-link) 50%, transparent);
+    outline: none;
+  }
+
+  .project-arrow-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .project-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .project-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 1px solid
+      color-mix(in srgb, var(--color-link) 26%, var(--color-hairline));
+    border-radius: var(--radius-full);
+    background-color: color-mix(
+      in srgb,
+      var(--color-canvas-elevated) 55%,
+      transparent
+    );
+    cursor: pointer;
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .project-dot-active {
+    width: 22px;
+    border-color: transparent;
+    background: linear-gradient(90deg, var(--color-link), var(--color-violet));
+    box-shadow: 0 0 10px -2px
+      color-mix(in srgb, var(--color-link) 60%, transparent);
+  }
+}
+
+/* --- Reduced motion: keep the states, drop the movement --- */
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card::before,
+  .project-card::after,
+  .project-tech-tag,
+  .project-btn,
+  .project-btn::before,
+  .project-btn::after,
+  .project-btn-icon {
+    transition-duration: 0.001ms;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within,
+  .project-btn:hover,
+  .project-btn:focus-visible {
+    transform: none;
+  }
+
+  .projects-grid {
+    scroll-behavior: auto;
+  }
+
+  .project-dot {
+    transition-duration: 0.001ms;
+  }
+
+  .project-arrow {
+    transition-duration: 0.001ms;
+  }
+
+  .project-arrow:hover,
+  .project-arrow:focus-visible {
+    transform: none;
+  }
+
+  .project-card:hover::before,
+  .project-card:focus-within::before {
+    animation: none;
+  }
+
+  .project-btn-live:hover::after,
+  .project-btn-live:focus-visible::after {
+    transform: translateX(-180%) rotate(18deg);
+  }
+
+  .project-btn-github:hover .project-btn-icon,
+  .project-btn-github:focus-visible .project-btn-icon,
+  .project-btn-live:hover .project-btn-icon-arrow,
+  .project-btn-live:focus-visible .project-btn-icon-arrow {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Light Mode — crisp elevated project glass + rich tags
+   ============================================================ */
+:root:not([data-theme='dark']) .project-card {
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.76)
+  );
+  border-color: var(--surface-light-border);
+  box-shadow: var(--surface-light-shadow);
+}
+
+:root:not([data-theme='dark']) .project-card:hover,
+:root:not([data-theme='dark']) .project-card:focus-within {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px var(--surface-light-border-hover),
+    var(--surface-light-shadow-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root:not([data-theme='dark']) .project-card::after {
+  background:
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      var(--surface-light-spot),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      var(--surface-light-spot-alt),
+      transparent 80%
+    );
+}
+
+:root:not([data-theme='dark']) .project-tech-tag {
+  border-color: color-mix(
+    in srgb,
+    var(--tech-color) 32%,
+    var(--surface-light-border)
+  );
+  background-color: color-mix(in srgb, var(--tech-color) 7%, #ffffff);
+  color: var(--surface-light-body);
+}
+
+:root:not([data-theme='dark']) .project-card:hover .project-tech-tag,
+:root:not([data-theme='dark']) .project-card:focus-within .project-tech-tag {
+  color: var(--surface-light-ink);
+}
+
+:root:not([data-theme='dark']) .project-btn-github {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: var(--surface-light-border);
+  color: var(--surface-light-ink);
+}
+
+:root:not([data-theme='dark']) .project-btn-github:hover,
+:root:not([data-theme='dark']) .project-btn-github:focus-visible {
+  color: var(--surface-light-ink);
+  box-shadow:
+    0 0 0 1px var(--surface-light-border-hover),
+    var(--surface-light-shadow-hover);
+}
+
+:root:not([data-theme='dark']) .project-description {
+  color: var(--surface-light-body);
+}

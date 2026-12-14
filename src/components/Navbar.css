@@ -1,0 +1,460 @@
+/* ============================================================
+   Navbar — DESIGN.md: nav-bar, nav-link, button-primary-sm
+   Uiverse-inspired finish: glass sticky bar, gradient link
+   underline, gradient-ring CTA with sheen, morphing toggle.
+   ============================================================ */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-hairline) 85%, transparent);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+/* Brand-gradient accent riding on the bottom hairline */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-link),
+    var(--color-violet),
+    var(--color-pink),
+    transparent
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+
+/* --- Logo: monogram badge with a light 3D tilt --- */
+.navbar-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-logo:hover,
+.navbar-logo:focus-visible {
+  color: var(--color-on-primary);
+  transform: perspective(480px) rotateX(8deg) rotateY(-10deg) scale(1.05);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-link) 45%, transparent),
+    0 8px 22px color-mix(in srgb, var(--color-violet) 30%, transparent);
+}
+
+/* --- Links: pill hover + gradient underline --- */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+}
+
+.navbar-link {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-body);
+  border-radius: var(--radius-full);
+  padding: var(--space-xs) var(--space-sm);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 22px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    var(--color-link),
+    var(--color-violet),
+    var(--color-pink)
+  );
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.navbar-link:hover,
+.navbar-link:focus-visible {
+  color: var(--color-ink);
+  background-color: var(--color-hairline-soft);
+}
+
+.navbar-link:hover::after,
+.navbar-link:focus-visible::after,
+.navbar-link.is-active::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-link.is-active {
+  color: var(--color-ink);
+}
+
+/* --- Theme toggle: track + sliding gradient knob --- */
+.navbar-theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 64px;
+  height: 32px;
+  margin-left: var(--space-xs);
+  padding: 0 7px 0 9px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  background-color: var(--color-canvas-elevated);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--color-link) 40%, var(--color-hairline));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 12%, transparent);
+}
+
+.navbar-theme-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-link), var(--color-violet));
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-violet) 45%, transparent);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+[data-theme='dark'] .navbar-theme-knob {
+  transform: translateX(32px);
+}
+
+.navbar-theme-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--color-mute);
+  transition: color 0.2s ease;
+}
+
+[data-theme='light'] .navbar-theme-icon--sun,
+[data-theme='dark'] .navbar-theme-icon--moon {
+  color: #ffffff;
+}
+
+/* --- CTA: black/white pill with gradient ring + sheen --- */
+.navbar-cta {
+  flex-shrink: 0;
+  margin-left: var(--space-xs);
+}
+
+.button-primary-sm {
+  --navbar-cta-sheen: rgba(255, 255, 255, 0.4);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+[data-theme='dark'] .button-primary-sm {
+  --navbar-cta-sheen: rgba(10, 10, 10, 0.18);
+}
+
+/* Masked 1px gradient ring, revealed on hover/focus */
+.button-primary-sm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    110deg,
+    var(--color-link),
+    var(--color-violet),
+    var(--color-pink),
+    var(--color-cyan),
+    var(--color-link)
+  );
+  background-size: 300% 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Diagonal sheen sweeping across the pill */
+.button-primary-sm::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 40%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--navbar-cta-sheen),
+    transparent
+  );
+  transform: translateX(-160%) rotate(18deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.button-primary-sm:hover,
+.button-primary-sm:focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--color-ink) 85%,
+    var(--color-canvas-elevated)
+  );
+  color: var(--color-canvas);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-violet) 28%, transparent);
+}
+
+.button-primary-sm:hover::before,
+.button-primary-sm:focus-visible::before {
+  opacity: 1;
+  animation: navbar-gradient-slide 2.8s linear infinite;
+}
+
+.button-primary-sm:hover::after {
+  transform: translateX(420%) rotate(18deg);
+}
+
+.button-primary-sm:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes navbar-gradient-slide {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* --- Mobile toggle --- */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.18s ease;
+}
+
+.navbar-toggle:hover,
+.navbar-toggle.is-open {
+  background-color: var(--color-hairline-soft);
+}
+
+.navbar-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: var(--radius-full);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar-toggle-bar.is-open:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar-toggle-bar.is-open:nth-child(2) {
+  opacity: 0;
+}
+.navbar-toggle-bar.is-open:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .navbar {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  /* Animated glass panel instead of an instant display swap */
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: var(--space-sm);
+    max-height: calc(100svh - 96px);
+    overflow-y: auto;
+    background-color: color-mix(
+      in srgb,
+      var(--color-canvas-elevated) 92%,
+      transparent
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--color-hairline);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      visibility 0.22s;
+  }
+
+  .navbar-links--open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .navbar-link {
+    padding: 10px var(--space-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  .navbar-link::after {
+    display: none;
+  }
+
+  .navbar-link.is-active {
+    background-color: var(--color-hairline-soft);
+  }
+
+  .navbar-cta {
+    width: 100%;
+    margin: var(--space-xs) 0 0;
+  }
+
+  .button-primary-sm {
+    width: 100%;
+  }
+
+  .navbar-theme-toggle {
+    align-self: flex-start;
+    margin: var(--space-xs) 0 0 var(--space-xs);
+  }
+}
+
+/* --- Reduced motion: keep every state, drop the movement --- */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-logo,
+  .navbar-link,
+  .navbar-link::after,
+  .navbar-theme-knob,
+  .navbar-theme-icon,
+  .navbar-links,
+  .navbar-toggle-bar,
+  .button-primary-sm,
+  .button-primary-sm::after {
+    transition-duration: 0.001ms;
+  }
+
+  .navbar-logo:hover,
+  .navbar-logo:focus-visible {
+    transform: none;
+  }
+
+  .button-primary-sm:hover,
+  .button-primary-sm:focus-visible {
+    transform: none;
+  }
+
+  .button-primary-sm:hover::before,
+  .button-primary-sm:focus-visible::before {
+    animation: none;
+  }
+
+  .button-primary-sm:hover::after {
+    transform: translateX(-160%) rotate(18deg);
+  }
+}
+
+/* ============================================================
+   Light Mode — crisp frosted navbar
+   ============================================================ */
+:root:not([data-theme='dark']) .navbar {
+  background-color: rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 30px -22px rgba(15, 23, 42, 0.45);
+}
+
+:root:not([data-theme='dark']) .navbar-link:hover,
+:root:not([data-theme='dark']) .navbar-link:focus-visible {
+  background-color: rgba(15, 23, 42, 0.05);
+}

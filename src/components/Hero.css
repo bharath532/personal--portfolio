@@ -1,0 +1,647 @@
+/* ============================================================
+   Hero — DESIGN.md: hero-band, display-xl, button-primary/secondary
+   Uiverse-inspired finish: badge eyebrow, gradient title accent,
+   gradient-ring primary CTA, arrow-slide secondary, 3D code window
+   with spotlight, and brand-tinted tech pills.
+   ============================================================ */
+
+.hero {
+  position: relative;
+  padding: var(--space-section) var(--space-lg);
+}
+
+/* --- Content grid --- */
+.hero-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* --- Text --- */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* --- Eyebrow: status badge with pulsing dot --- */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+  background-color: color-mix(
+    in srgb,
+    var(--color-canvas-elevated) 72%,
+    transparent
+  );
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  padding: 5px 12px 5px 9px;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-link), var(--color-violet));
+  animation: hero-eyebrow-pulse 2.4s ease-out infinite;
+}
+
+@keyframes hero-eyebrow-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-link) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* --- Title --- */
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 48px;
+  letter-spacing: -2.4px;
+  color: var(--color-ink);
+  margin-bottom: var(--space-lg);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title-accent {
+    background: linear-gradient(
+      120deg,
+      var(--color-link),
+      var(--color-violet) 55%,
+      var(--color-pink)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--color-body);
+  max-width: 520px;
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* --- Buttons (shared base) --- */
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: var(--radius-pill);
+  padding: 10px 14px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.button-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button-primary:hover {
+  background: #333;
+  color: var(--color-on-primary);
+}
+
+.button-secondary {
+  background: var(--color-canvas-elevated);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline);
+}
+
+.button-secondary:hover {
+  background: var(--color-hairline-soft);
+  color: var(--color-ink);
+}
+
+/* --- Hero-scoped button upgrades --- */
+.hero-actions .button-primary,
+.hero-actions .button-secondary {
+  gap: 8px;
+  padding: 12px 22px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero-actions .button-primary {
+  --hero-sheen: rgba(255, 255, 255, 0.42);
+
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .hero-actions .button-primary {
+  --hero-sheen: rgba(10, 10, 10, 0.16);
+}
+
+/* Masked 1px gradient ring */
+.hero-actions .button-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    110deg,
+    var(--color-link),
+    var(--color-violet),
+    var(--color-pink),
+    var(--color-cyan),
+    var(--color-link)
+  );
+  background-size: 300% 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Diagonal sheen */
+.hero-actions .button-primary::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 40%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--hero-sheen),
+    transparent
+  );
+  transform: translateX(-160%) rotate(18deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.hero-actions .button-primary:hover,
+.hero-actions .button-primary:focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary) 85%,
+    var(--color-canvas-elevated)
+  );
+  color: var(--color-on-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px
+    color-mix(in srgb, var(--color-violet) 28%, transparent);
+}
+
+.hero-actions .button-primary:hover::before,
+.hero-actions .button-primary:focus-visible::before {
+  opacity: 1;
+  animation: hero-gradient-slide 2.8s linear infinite;
+}
+
+.hero-actions .button-primary:hover::after {
+  transform: translateX(420%) rotate(18deg);
+}
+
+.hero-actions .button-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes hero-gradient-slide {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.hero-actions .button-secondary:hover,
+.hero-actions .button-secondary:focus-visible {
+  background: var(--color-hairline-soft);
+  border-color: color-mix(in srgb, var(--color-link) 35%, var(--color-hairline));
+  color: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.hero-actions .button-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hero-btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.hero-actions .button-secondary:hover .hero-btn-icon,
+.hero-actions .button-secondary:focus-visible .hero-btn-icon {
+  transform: translateX(3px);
+}
+
+/* --- Visual: 3D code window --- */
+.hero-visual {
+  position: relative;
+  display: none;
+}
+
+.hero-code-window {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --spot-x: 50%;
+  --spot-y: 0%;
+
+  position: relative;
+  background-color: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+  transform: perspective(1000px) rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.hero-code-window:hover {
+  border-color: color-mix(in srgb, var(--color-link) 30%, var(--color-hairline));
+  box-shadow: 0 24px 48px -24px
+    color-mix(in srgb, var(--color-violet) 35%, transparent);
+}
+
+/* Pointer-following spotlight wash */
+.hero-code-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--color-link) 20%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--color-violet) 14%, transparent),
+      transparent 72%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hero-code-window:hover::after {
+  opacity: 1;
+}
+
+.hero-code-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--color-hairline-soft);
+}
+
+.hero-code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-faint);
+}
+
+.hero-code-filename {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-mute);
+  margin-left: var(--space-xs);
+}
+
+.hero-code {
+  padding: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0;
+  overflow-x: auto;
+  color: var(--color-body);
+}
+
+/* --- Syntax tokens --- */
+.tok-kw { color: var(--color-link); }
+.tok-var { color: var(--color-ink); }
+.tok-punct { color: var(--color-mute); }
+.tok-fn { color: var(--color-ink); }
+.tok-str { color: var(--color-violet); }
+.tok-num { color: var(--color-cyan); }
+.tok-prop { color: var(--color-body); }
+
+/* --- Floating tech pills --- */
+.hero-tech-pill {
+  --pill-tint: var(--color-link);
+  --pill-glow: color-mix(in srgb, var(--color-link) 32%, transparent);
+
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-ink);
+  background-color: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  box-shadow: var(--shadow-whisper);
+  animation: hero-float 4s ease-in-out infinite;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.hero-tech-pill-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--pill-tint);
+  box-shadow: 0 0 8px var(--pill-glow);
+}
+
+.hero-tech-pill:hover {
+  border-color: color-mix(in srgb, var(--pill-tint) 55%, var(--color-hairline));
+  background-color: color-mix(
+    in srgb,
+    var(--pill-tint) 6%,
+    var(--color-canvas-elevated)
+  );
+  box-shadow:
+    0 8px 20px -8px var(--pill-glow),
+    0 0 0 1px color-mix(in srgb, var(--pill-tint) 22%, transparent);
+  translate: 0 -4px;
+}
+
+.hero-tech-pill--react {
+  --pill-tint: #61dafb;
+  --pill-glow: rgba(97, 218, 251, 0.34);
+
+  top: -14px;
+  right: 10%;
+  animation-delay: 0s;
+}
+
+.hero-tech-pill--node {
+  --pill-tint: #339933;
+  --pill-glow: rgba(51, 153, 51, 0.32);
+
+  top: 35%;
+  right: -18px;
+  animation-delay: 1s;
+}
+
+.hero-tech-pill--mongo {
+  --pill-tint: #47a248;
+  --pill-glow: rgba(71, 162, 72, 0.32);
+
+  bottom: 20%;
+  left: -18px;
+  animation-delay: 2s;
+}
+
+.hero-tech-pill--express {
+  --pill-tint: var(--color-violet);
+  --pill-glow: color-mix(in srgb, var(--color-violet) 32%, transparent);
+
+  bottom: -14px;
+  left: 15%;
+  animation-delay: 3s;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   Responsive — Mobile-first
+   ============================================================ */
+
+/* --- Tablet & up: show visual below text --- */
+@media (min-width: 641px) {
+  .hero-visual {
+    display: block;
+    max-width: 480px;
+  }
+}
+
+/* --- Desktop: two-column layout --- */
+@media (min-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .hero-visual {
+    max-width: none;
+  }
+}
+
+/* --- Small mobile adjustments --- */
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .hero-title {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1.28px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .button-primary,
+  .button-secondary {
+    width: 100%;
+  }
+}
+
+/* --- Reduced motion: keep colours/state, drop the movement --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow-dot,
+  .hero-tech-pill {
+    animation: none;
+  }
+
+  .hero-code-window {
+    transform: none;
+  }
+
+  .hero-actions .button-primary,
+  .hero-actions .button-secondary,
+  .hero-actions .button-primary::before,
+  .hero-actions .button-primary::after,
+  .hero-btn-icon,
+  .hero-code-window,
+  .hero-code-window::after {
+    transition-duration: 0.001ms;
+  }
+
+  .hero-actions .button-primary:hover,
+  .hero-actions .button-primary:focus-visible,
+  .hero-actions .button-primary:active,
+  .hero-actions .button-secondary:hover,
+  .hero-actions .button-secondary:focus-visible,
+  .hero-actions .button-secondary:active {
+    transform: none;
+  }
+
+  .hero-actions .button-primary:hover::before,
+  .hero-actions .button-primary:focus-visible::before {
+    animation: none;
+  }
+
+  .hero-actions .button-primary:hover::after {
+    transform: translateX(-160%) rotate(18deg);
+  }
+
+  .hero-actions .button-secondary:hover .hero-btn-icon,
+  .hero-actions .button-secondary:focus-visible .hero-btn-icon {
+    transform: none;
+  }
+
+  .hero-tech-pill:hover {
+    translate: none;
+  }
+}
+
+/* ============================================================
+   Light Mode — crisp elevated glass
+   ============================================================ */
+:root:not([data-theme='dark']) .hero-eyebrow {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: var(--surface-light-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  color: var(--surface-light-mute);
+}
+
+:root:not([data-theme='dark']) .hero-code-window {
+  background-color: var(--surface-light);
+  border-color: var(--surface-light-border);
+  box-shadow: var(--surface-light-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+:root:not([data-theme='dark']) .hero-code-window:hover {
+  border-color: var(--surface-light-border-hover);
+  box-shadow: var(--surface-light-shadow-hover);
+}
+
+:root:not([data-theme='dark']) .hero-code-window::after {
+  background:
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      var(--surface-light-spot),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      var(--surface-light-spot-alt),
+      transparent 78%
+    );
+}
+
+:root:not([data-theme='dark']) .hero-code-header {
+  background-color: rgba(248, 250, 252, 0.9);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+:root:not([data-theme='dark']) .hero-tech-pill {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: var(--surface-light-border);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 8px 20px -14px rgba(15, 23, 42, 0.22);
+}
+
+:root:not([data-theme='dark']) .hero-tech-pill:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--pill-tint) 55%,
+    var(--surface-light-border-hover)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--pill-tint) 30%, transparent),
+    0 10px 24px -12px var(--pill-glow);
+}
+
+/* Light-mode syntax: deepen the low-contrast tokens */
+:root:not([data-theme='dark']) .tok-num {
+  color: #0d9488;
+}
+
+:root:not([data-theme='dark']) .tok-punct {
+  color: #64748b;
+}
+
+:root:not([data-theme='dark']) .tok-prop {
+  color: var(--surface-light-body);
+}
