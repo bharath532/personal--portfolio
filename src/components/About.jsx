@@ -65,7 +65,7 @@ export default function About() {
     >
       <div className="container about-grid">
         <div className="about-visual">
-          <DotLottieReact src="./public/developer.lottie" loop autoplay />
+          <DotLottieReact src="./developer.lottie" loop autoplay />
         </div>
 
         <div className="about-content">
